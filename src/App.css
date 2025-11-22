@@ -1,0 +1,10 @@
+body{
+  margin: 0;
+}
+
+.counter_wrapper{
+  display: flex;
+  justify-content: space-around;
+  /* align-items: s; */
+  margin-top: 2rem;
+}

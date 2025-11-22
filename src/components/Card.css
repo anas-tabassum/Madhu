@@ -1,0 +1,16 @@
+.card_wrapper {
+    background-color: rgba(212, 209, 209, 0.864);
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.581);
+    width: 25rem;
+}
+
+.card_image{
+    width: 100%;
+}
+
+.counter{
+    text-align: center;
+    margin-top: 2rem;
+}
