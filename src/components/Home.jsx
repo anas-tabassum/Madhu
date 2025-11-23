@@ -1,27 +1,42 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { decrement, increment } from '../store/counterSlice'
+import { useEffect, useState } from 'react'
 
 const Home = () => {
-  const count = useSelector((state) => state.counterStore.value)
-  const dispatch = useDispatch() 
+  const [data, setData] = useState([])
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+
+    try{
+      fetch("http://jsonplaceholder.typicode.com/comments")
+      .then(response => response.json())
+      .then(data => setData(data))
+    } catch(error){
+      console.log(error)
+      setError("Something is wrong!")
+    }
+
+  },[])
 
   return (
-    <div>
-      <div className='counter_wrapper'>
-        <button
-          aria-label="Increment value"
-          onClick = {() => dispatch(increment())}
-        >
-          Increment
-        </button>
-        <div className='counter'>{count}</div>
-        <button
-          aria-label="Decrement value"
-          onClick={() => dispatch(decrement())}
-        >
-          Decrement
-        </button>
+    <div className='wrapper'>
+
+
+      {data.length > 0 ? data.map((item)=>(
+        <div className='item'>
+          <h1>{item.name}</h1>
+          <p>{item.body}</p>
+        </div>
+      )) : 
+      <div className='loader_wrapper'>
+        <div class="loader"></div>
       </div>
+      }
+
+      <div>{error && error}</div>
+
     </div>
   )
 }
